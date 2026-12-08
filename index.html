@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mantoloking Surf</title>
+<style>
+  body { margin: 0; padding: 20px; background: #111; color: #eee; font-family: -apple-system, Helvetica, Arial, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 30px; }
+  .sub { color: #999; font-size: 15px; margin-bottom: 18px; }
+  .cards { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  .card { background: #1d1d1d; border-radius: 12px; padding: 12px 16px; min-width: 150px; }
+  .card .label { color: #999; font-size: 14px; }
+  .card .val { font-size: 26px; font-weight: bold; margin-top: 4px; }
+  .day { margin-bottom: 14px; }
+  .day-name { font-size: 16px; margin-bottom: 4px; }
+  .strip { display: flex; gap: 2px; }
+  .cell { flex: 1; height: 42px; border-radius: 3px; }
+  .hours { display: flex; justify-content: space-between; font-size: 12px; color: #888; margin-top: 3px; }
+  .legend { margin-top: 20px; }
+  .legend span { display: inline-block; padding: 4px 10px; margin: 0 6px 6px 0; border-radius: 4px; color: #000; font-size: 14px; }
+  #status { color: #f88; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Mantoloking, NJ</h1>
+<div class="sub" id="updated">Loading...</div>
+<div class="cards" id="now"></div>
+<div id="days"></div>
+<div class="legend">
+  <span style="background:#e53935">Very poor / flat</span>
+  <span style="background:#fb8c00">Poor</span>
+  <span style="background:#fdd835">Poor to fair</span>
+  <span style="background:#9ccc65">Fair</span>
+  <span style="background:#2e7d32;color:#fff">Good</span>
+</div>
+<div id="status"></div>
+
+<script>
+var COLORS = {
+  "red": "#e53935",
+  "orange": "#fb8c00",
+  "yellow": "#fdd835",
+  "light green": "#9ccc65",
+  "dark green": "#2e7d32"
+};
+
+function load() {
+  var ts = Date.now();
+  Promise.all([
+    fetch("scored.json?t=" + ts).then(function (r) { return r.json(); }),
+    fetch("forecast.json?t=" + ts).then(function (r) { return r.json(); })
+  ]).then(function (res) {
+    render(res[0], res[1]);
+    document.getElementById("status").textContent = "";
+  }).catch(function (e) {
+    document.getElementById("status").textContent = "Could not load data: " + e;
+  });
+}
+
+function render(scored, data) {
+  var now = new Date();
+  var buoy = data.buoy || {};
+  var tides = data.tides || [];
+
+  document.getElementById("updated").textContent = "Updated " + (data.generated || "");
+
+  // Current hour: the last scored hour that has already started
+  var cur = null;
+  for (var j = 0; j < scored.length; j++) {
+    if (new Date(scored[j].time) <= now) { cur = scored[j]; } else { break; }
+  }
+
+  // Next tide after now
+  var nextTide = null;
+  for (var i = 0; i < tides.length; i++) {
+    if (new Date(tides[i].time.replace(" ", "T")) > now) { nextTide = tides[i]; break; }
+  }
+
+  var nowHtml = "";
+  nowHtml += card("Rating", cur && cur.rating ? cur.rating : "--", cur && cur.color ? COLORS[cur.color] : "#333");
+  nowHtml += card("Buoy swell", fmt(buoy.wave_height_ft) + " ft", "#1d1d1d");
+  nowHtml += card("Buoy period", fmt(buoy.dominant_period_s) + " s", "#1d1d1d");
+  nowHtml += card("Buoy wind", fmt(buoy.wind_speed_kt) + " kt", "#1d1d1d");
+  nowHtml += card("Next tide", nextTide ? (nextTide.type + " " + nextTide.height_ft + " ft") : "--", "#1d1d1d");
+  nowHtml += card("Next tide time", nextTide ? nextTide.time.slice(11) : "--", "#1d1d1d");
+  document.getElementById("now").innerHTML = nowHtml;
+
+  // Group the hourly scores by day
+  var days = {};
+  var order = [];
+  scored.forEach(function (r) {
+    var d = r.time.slice(0, 10);
+    if (!days[d]) { days[d] = []; order.push(d); }
+    days[d].push(r);
+  });
+
+  var html = "";
+  order.forEach(function (d) {
+    var dt = new Date(d + "T12:00");
+    var label = dt.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+    var cells = [];
+    for (var h = 0; h < 24; h++) { cells.push("#333"); }
+    days[d].forEach(function (r) {
+      var h = parseInt(r.time.slice(11, 13), 10);
+      cells[h] = r.color ? COLORS[r.color] : "#333";
+    });
+    html += '<div class="day"><div class="day-name">' + label + '</div><div class="strip">';
+    cells.forEach(function (c) { html += '<div class="cell" style="background:' + c + '"></div>'; });
+    html += '</div><div class="hours"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></div>';
+  });
+  document.getElementById("days").innerHTML = html;
+}
+
+function card(label, value, bg) {
+  return '<div class="card" style="background:' + bg + '"><div class="label">' + label +
+         '</div><div class="val">' + value + '</div></div>';
+}
+
+function fmt(x) {
+  return (x === null || x === undefined) ? "--" : x;
+}
+
+load();
+setInterval(load, 5 * 60 * 1000);
+</script>
+</body>
+</html>
