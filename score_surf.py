@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Score each forecast hour for Mantoloking surf.
-Reads forecast.json, writes scored.json, and prints the next 48 hours.
+Reads forecast.json, writes scored.json, and prints the forecast.
 Uses only the Python standard library.
 Run:  python score_surf.py
 """
@@ -19,12 +19,12 @@ COLORS = ["red", "orange", "yellow", "light green", "dark green"]
 RATINGS = ["very poor / flat", "poor", "poor to fair", "fair", "good"]
 
 # Thresholds you can tune after watching real days
-SMALL_FT = 1.0          # below this is flat
+SMALL_FT = 1.0          # face height below this is flat
 MIN_FT = 2.0            # 2 ft and up is the target
 MAX_FT = 10.0           # above this is big, scored lower
 DEAD_LOW_FT = 0.7       # tide below this gets dumpy
 HIGH_TIDE_FT = 4.0      # tide at or above this on small surf won't break
-WEAK_SWELL_FT = 3.0     # what counts as "small" for the high-tide rule
+WEAK_SWELL_FT = 3.0     # face height below this counts as "small" for the high-tide rule
 SHORT_PERIOD_S = 7      # swell periods below this don't organize well
 
 
@@ -52,27 +52,27 @@ def tide_at(t, events):
     return None
 
 
-def score_hour(swell_ft, period, swell_dir, wind_kt, wind_dir, tide_ft):
-    """Return (score from 0 to 4, list of short reasons)."""
-    if swell_ft is None or wind_kt is None or wind_dir is None:
+def score_hour(face_ft, period, swell_dir, wind_kt, wind_dir, tide_ft):
+    """Return (score from 0 to 4, list of short reasons). face_ft is the estimated face height."""
+    if face_ft is None or wind_kt is None or wind_dir is None:
         return None, ["missing data"]
     reasons = []
 
-    # 1. Size sets the starting score
-    if swell_ft < SMALL_FT:
+    # 1. Face height sets the starting score
+    if face_ft < SMALL_FT:
         score = 0
         reasons.append("flat")
-    elif swell_ft < MIN_FT:
+    elif face_ft < MIN_FT:
         score = 2
         reasons.append("small")
-    elif swell_ft <= MAX_FT:
+    elif face_ft <= MAX_FT:
         score = 3
     else:
         score = 2
         reasons.append("large")
 
     # 2. Period: short-period swell is weaker
-    if period is not None and period < SHORT_PERIOD_S and swell_ft >= SMALL_FT:
+    if period is not None and period < SHORT_PERIOD_S and face_ft >= SMALL_FT:
         score -= 1
         reasons.append("short period")
 
@@ -101,7 +101,7 @@ def score_hour(swell_ft, period, swell_dir, wind_kt, wind_dir, tide_ft):
         if tide_ft < DEAD_LOW_FT:
             score -= 1
             reasons.append("dead low, dumpy")
-        if tide_ft >= HIGH_TIDE_FT and swell_ft < WEAK_SWELL_FT:
+        if tide_ft >= HIGH_TIDE_FT and face_ft < WEAK_SWELL_FT:
             score -= 1
             reasons.append("high tide, small, won't break")
 
@@ -128,7 +128,6 @@ def main():
     )
 
     results = []
-        results = []
     for row in forecast:
         t = datetime.strptime(row["time"], "%Y-%m-%dT%H:%M")
         tide_ft = tide_at(t, events)
@@ -159,11 +158,11 @@ def main():
 
     OUT_FILE.write_text(json.dumps(results, indent=2))
 
-    print(f"{'time':<18}{'swell':>7}{'per':>6}{'wind':>7}{'from':>6}{'tide':>7}  color")
-    for r in results[:48]:
+    print(f"{'time':<18}{'face':>7}{'per':>6}{'wind':>7}{'from':>6}{'tide':>7}  color")
+    for r in results:
         print(
             f"{r['time']:<18}"
-            f"{fmt(r['swell_ft']):>7}"
+            f"{fmt(r['face_ft']):>7}"
             f"{fmt(r['period_s'], 0):>6}"
             f"{fmt(r['wind_kt'], 0):>7}"
             f"{fmt(r['wind_from_deg'], 0):>6}"
