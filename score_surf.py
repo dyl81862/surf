@@ -34,6 +34,15 @@ def angle_diff(a, b):
     return min(d, 360 - d)
 
 
+def estimate_face_ft(swell_ft, period):
+    """Estimate breaking face height from swell height and period (Komar & Gaughan rule of thumb)."""
+    if swell_ft is None or period is None or period <= 0:
+        return None
+    swell_m = swell_ft / 3.28084
+    surf_m = 0.62 * (swell_m ** 0.8) * (period ** 0.4)
+    return round(surf_m * 3.28084, 1)
+
+
 def tide_at(t, events):
     """Estimate tide height in feet at time t, between high and low events."""
     for (t1, h1), (t2, h2) in zip(events, events[1:]):
