@@ -6,34 +6,53 @@
 <title>Mantoloking Surf</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; background: #f3f3f1; color: #1c1c1c; font-family: -apple-system, Helvetica, Arial, sans-serif; }
+  body { margin: 0; background: #f4f4f2; color: #111; font-family: -apple-system, Helvetica, Arial, sans-serif; }
 
-  .top { background: #1c1c1c; color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-  .place { font-size: 26px; font-weight: 700; }
-  .updated { font-size: 11px; color: #aaa; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 2px; }
-  .now { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .pill { padding: 8px 14px; border-radius: 6px; color: #000; font-weight: 700; font-size: 18px; }
-  .stat { font-size: 14px; color: #bbb; }
-  .stat b { color: #fff; font-size: 17px; font-weight: 600; }
+  .top { background: #111; color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .place { font-size: 24px; font-weight: 700; }
+  .upd { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+  .now { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .pill { padding: 6px 12px; border-radius: 5px; color: #000; font-weight: 700; font-size: 16px; }
+  .stat { font-size: 12px; color: #aaa; }
+  .stat b { display: block; color: #fff; font-size: 16px; font-weight: 600; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 14px; padding: 16px; }
-  .card { background: #fff; border: 1px solid #e2e2df; border-radius: 10px; padding: 12px 14px; }
-  .day-h { border-bottom: 1px solid #e2e2df; padding-bottom: 8px; margin-bottom: 8px; }
-  .day-name { font-size: 18px; font-weight: 700; }
-  .tides { font-size: 13px; color: #777; margin-top: 3px; }
+  .layout { display: grid; grid-template-columns: 330px 1fr; gap: 14px; padding: 14px; align-items: start; }
+  .mapcard { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 10px; position: sticky; top: 14px; }
+  .mapcard h3 { margin: 2px 0 6px; font-size: 12px; color: #777; letter-spacing: 1px; text-transform: uppercase; }
+  .maplegend { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
+  .maplegend span { font-size: 10px; padding: 3px 6px; border-radius: 3px; color: #000; }
 
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th { font-weight: normal; color: #8a8a8a; font-size: 12px; padding: 4px 0; text-align: center; }
+  .main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .big { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 12px 14px; }
+  .bigh { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid #eee; padding-bottom: 6px; margin-bottom: 6px; }
+  .dname { font-size: 16px; font-weight: 700; }
+  .tides { font-size: 12px; color: #777; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { font-weight: normal; color: #999; font-size: 11px; padding: 3px 0; text-align: center; }
   td { text-align: center; padding: 5px 0; vertical-align: middle; }
-  th.row-label { text-align: left; width: 62px; }
+  th.rl { text-align: left; color: #888; font-size: 11px; width: 74px; }
   .face { font-size: 18px; font-weight: 700; }
-  .bar { height: 8px; border-radius: 4px; margin: 0 3px; }
-  .wind { border-radius: 6px; padding: 5px 2px; font-size: 12px; color: #000; font-weight: 600; margin: 0 2px; }
-  .sub { font-size: 11px; color: #8a8a8a; margin-top: 2px; }
+  .bar { height: 7px; border-radius: 4px; margin: 0 3px; }
+  .wind { border-radius: 5px; padding: 4px 2px; font-size: 11px; font-weight: 600; color: #000; margin: 0 2px; }
+  .sm { font-size: 10px; color: #999; margin-top: 2px; }
 
-  .legend { padding: 0 16px 20px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .legend span { font-size: 13px; padding: 5px 10px; border-radius: 5px; color: #000; }
-  #status { padding: 0 16px 16px; color: #b00; }
+  .week { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .small { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 9px 10px; font-size: 12px; }
+  .small .dname { font-size: 13px; }
+  .srow { display: flex; justify-content: space-between; align-items: center; margin-top: 5px; }
+  .srow.sub { color: #777; font-size: 11px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 4px; vertical-align: middle; }
+
+  .legend { padding: 0 14px 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .legend span { font-size: 12px; padding: 4px 8px; border-radius: 4px; color: #000; }
+  #status { padding: 0 14px 14px; color: #b00; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .mapcard { position: static; }
+    .week { grid-template-columns: repeat(2, 1fr); }
+  }
 </style>
 </head>
 <body>
@@ -41,12 +60,22 @@
 <div class="top">
   <div>
     <div class="place">Mantoloking, NJ</div>
-    <div class="updated" id="updated">Loading...</div>
+    <div class="upd" id="upd">Loading...</div>
   </div>
   <div class="now" id="now"></div>
 </div>
 
-<div class="grid" id="days"></div>
+<div class="layout">
+  <div class="mapcard">
+    <h3>Now · 1 mile around</h3>
+    <div id="map"></div>
+  </div>
+  <div class="main">
+    <div class="big" id="d0"></div>
+    <div class="big" id="d1"></div>
+    <div class="week" id="week"></div>
+  </div>
+</div>
 
 <div class="legend">
   <span style="background:#e53935">Very poor / flat</span>
@@ -94,19 +123,38 @@ function compass(deg) {
   return n[Math.round(deg / 45) % 8];
 }
 
+function degText(deg) {
+  if (deg === null || deg === undefined) { return "--"; }
+  return Math.round(deg) + "° " + compass(deg);
+}
+
 function fmt1(x) { return (x === null || x === undefined) ? "--" : x.toFixed(1); }
 function fmt0(x) { return (x === null || x === undefined) ? "--" : Math.round(x); }
 function hourOf(t) { return parseInt(t.slice(11, 13), 10); }
 function dayOf(t) { return t.slice(0, 10); }
+function colorOf(r) { return (r && r.color) ? COLORS[r.color] : "#ddd"; }
+function pad(n) { return n < 10 ? "0" + n : "" + n; }
+function localKey(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+
+function dateLabel(d) {
+  return new Date(d + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+}
+
+function shortDate(d) {
+  var dt = new Date(d + "T12:00");
+  var wd = dt.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
+  var mo = dt.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
+  return wd + " " + mo + " " + dt.getDate();
+}
 
 function windLabel(kt, deg) {
-  if (kt === null || deg === null) { return ""; }
+  if (kt === null || kt === undefined || deg === null || deg === undefined) { return ""; }
   if (angleDiff(deg, OFFSHORE_FROM) <= 45) { return "Offshore"; }
   if (angleDiff(deg, BEACH_FACING) <= 45) { return "Onshore"; }
   return "Cross-shore";
 }
 
-// Score the wind alone (0 to 4) so it uses the same color scale as the rating
+// Wind alone (0 to 4) on the same color scale as the rating
 function windScore(kt, deg) {
   if (kt === null || kt === undefined || deg === null || deg === undefined) { return null; }
   var label = windLabel(kt, deg);
@@ -127,10 +175,144 @@ function slotLabel(h) {
   return h + "a";
 }
 
+function dayTidesText(d, tides) {
+  return tides.filter(function (p) { return p.time.slice(0, 10) === d; }).map(function (p) {
+    return (p.type === "high" ? "▲ " : "▼ ") + p.time.slice(11, 16) + " " + p.height_ft.toFixed(1) + " ft";
+  }).join(" &nbsp;·&nbsp; ");
+}
+
+function swellColor(ft) {
+  if (ft === null || ft === undefined) { return "#e6eef5"; }
+  if (ft < 1) { return "#e8f4fb"; }
+  if (ft < 2) { return "#bfe0f5"; }
+  if (ft < 3) { return "#7fc2ec"; }
+  if (ft < 5) { return "#3b9ae0"; }
+  return "#1f5fb3";
+}
+
+// Draw an arrow from (x, y) pointing toward toDeg (compass degrees), length len
+function arrow(x, y, toDeg, len, color, marker, width) {
+  var th = toDeg * Math.PI / 180;
+  var dx = Math.sin(th) * len / 2;
+  var dy = -Math.cos(th) * len / 2;
+  var x1 = x - dx, y1 = y - dy, x2 = x + dx, y2 = y + dy;
+  var halo = '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 +
+             '" stroke="#fff" stroke-width="' + (width + 2) + '" stroke-linecap="round"/>';
+  var line = '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 +
+             '" stroke="' + color + '" stroke-width="' + width + '" stroke-linecap="round" marker-end="url(#' + marker + ')"/>';
+  return halo + line;
+}
+
+function drawMap(cur) {
+  var shore = "M150 0 C160 60 140 120 152 150 S170 240 158 300";
+  var waterFill = cur ? swellColor(cur.swell_ft) : "#e6eef5";
+
+  var svg = '<svg viewBox="0 0 300 300" width="100%" style="display:block">';
+  svg += '<defs>';
+  svg += '<marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#111"/></marker>';
+  svg += '<marker id="sh" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0d47a1"/></marker>';
+  svg += '</defs>';
+  svg += '<path d="' + shore + ' L0 300 L0 0 Z" fill="#f1efe7"/>';
+  svg += '<path d="' + shore + ' L300 300 L300 0 Z" fill="' + waterFill + '"/>';
+  svg += '<path d="' + shore + '" fill="none" stroke="#c9b98a" stroke-width="2"/>';
+  svg += '<circle cx="152" cy="150" r="100" fill="none" stroke="#666" stroke-dasharray="4 4"/>';
+  svg += '<text x="152" y="44" font-size="10" text-anchor="middle" fill="#555">1 mi</text>';
+  svg += '<circle cx="152" cy="150" r="5" fill="#111" stroke="#fff" stroke-width="2"/>';
+  svg += '<text x="142" y="154" font-size="10" text-anchor="end" fill="#333">Mantoloking</text>';
+  svg += '<text x="282" y="22" font-size="12" font-weight="700" text-anchor="middle" fill="#333">N</text>';
+  svg += '<line x1="282" y1="28" x2="282" y2="44" stroke="#333" stroke-width="1.5"/>';
+
+  if (cur) {
+    // Wind arrows: length = speed, direction = where the wind blows toward
+    var pts = [[55, 55], [150, 42], [55, 150], [55, 245], [150, 262]];
+    if (cur.wind_kt !== null && cur.wind_kt !== undefined && cur.wind_from_deg !== null && cur.wind_from_deg !== undefined && cur.wind_kt > 0) {
+      var len = Math.min(60, 12 + cur.wind_kt * 1.8);
+      var to = (cur.wind_from_deg + 180) % 360;
+      pts.forEach(function (p) {
+        svg += arrow(p[0], p[1], to, len, "#111", "ah", 3);
+      });
+    }
+    // Swell arrow: points where the swell is traveling (from direction + 180)
+    if (cur.sdir !== null && cur.sdir !== undefined) {
+      var swellTo = (cur.sdir + 180) % 360;
+      svg += arrow(250, 150, swellTo, 56, "#0d47a1", "sh", 4);
+      svg += '<text x="250" y="112" font-size="10" text-anchor="middle" fill="#0d47a1" font-weight="700">swell from ' + Math.round(cur.sdir) + '°</text>';
+      svg += '<text x="250" y="196" font-size="10" text-anchor="middle" fill="#0d47a1">' + fmt1(cur.swell_ft) + ' ft</text>';
+    }
+  }
+  svg += '</svg>';
+
+  var legend = '<div class="maplegend">' +
+    '<span style="background:#e8f4fb">&lt;1 ft</span>' +
+    '<span style="background:#bfe0f5">1–2</span>' +
+    '<span style="background:#7fc2ec">2–3</span>' +
+    '<span style="background:#3b9ae0">3–5</span>' +
+    '<span style="background:#1f5fb3;color:#fff">5+ ft swell</span>' +
+    '</div>' +
+    '<div class="sm" style="margin-top:6px">Arrow length = wind speed. Wind arrows point where the wind is blowing. Blue arrow = swell travel direction.</div>';
+
+  return svg + legend;
+}
+
+function bigCard(d, hours, tides, title) {
+  var rows = { face: "", swell: "", sdir: "", wind: "", tide: "", rate: "" };
+  var head = "<tr><th class='rl'></th>";
+  SLOTS.forEach(function (h) { head += "<th>" + slotLabel(h) + "</th>"; });
+  head += "</tr>";
+
+  SLOTS.forEach(function (h) {
+    var r = hours[h];
+    if (!r) {
+      for (var k in rows) { rows[k] += "<td>--</td>"; }
+      return;
+    }
+    var ws = windScore(r.wind_kt, r.wind_from_deg);
+    var wc = ws === null ? "#ddd" : COLORS[SCALE[ws]];
+    rows.face += "<td><div class='face'>" + fmt1(r.face_ft) + " ft</div></td>";
+    rows.swell += "<td>" + fmt1(r.swell_ft) + " ft<div class='sm'>" + fmt0(r.period_s) + " s</div></td>";
+    rows.sdir += "<td>" + degText(r.sdir) + "</td>";
+    rows.wind += "<td><div class='wind' style='background:" + wc + "'>" + fmt0(r.wind_kt) + " kt " +
+                 compass(r.wind_from_deg) + "</div><div class='sm'>" + windLabel(r.wind_kt, r.wind_from_deg) + "</div></td>";
+    rows.tide += "<td>" + fmt1(r.tide_ft) + " ft</td>";
+    rows.rate += "<td><div class='bar' style='background:" + colorOf(r) + "'></div><div class='sm'>" + (r.rating || "--") + "</div></td>";
+  });
+
+  var names = [["face", "Face"], ["swell", "Swell"], ["sdir", "Swell dir"], ["wind", "Wind"], ["tide", "Tide"], ["rate", "Rating"]];
+  var body = "";
+  names.forEach(function (n) {
+    body += "<tr><th class='rl'>" + n[1] + "</th>" + rows[n[0]] + "</tr>";
+  });
+
+  return "<div class='bigh'><div class='dname'>" + title + " · " + dateLabel(d) + "</div>" +
+         "<div class='tides'>" + dayTidesText(d, tides) + "</div></div>" +
+         "<table>" + head + body + "</table>";
+}
+
+function smallCard(d, hours, tides) {
+  function half(name, r) {
+    if (!r) { return "<div class='srow'><span>" + name + "</span><span>--</span></div>"; }
+    return "<div class='srow'><span>" + name + "</span><span><b>" + fmt1(r.face_ft) + " ft</b>" +
+           "<span class='dot' style='background:" + colorOf(r) + "'></span></span></div>" +
+           "<div class='srow sub'><span>" + degText(r.sdir) + "</span><span>" +
+           fmt0(r.wind_kt) + " kt " + compass(r.wind_from_deg) + "</span></div>";
+  }
+  return "<div class='small'><div class='dname'>" + shortDate(d) + "</div>" +
+         half("AM", hours[9]) + half("PM", hours[15]) +
+         "<div class='sm' style='margin-top:8px'>" + dayTidesText(d, tides) + "</div></div>";
+}
+
 function render(scored, data) {
   var now = new Date();
   var tides = data.tides || [];
-  document.getElementById("updated").textContent = "Refreshed " + (data.generated || "");
+  var fmap = {};
+  (data.forecast || []).forEach(function (f) { fmap[f.time] = f; });
+  scored.forEach(function (r) {
+    var f = fmap[r.time] || {};
+    r.sdir = f.swell_direction_deg;
+    r.swell_ft = f.swell_height_ft;
+  });
+
+  document.getElementById("upd").textContent = "Refreshed " + (data.generated || "");
 
   // Current hour: the last scored hour that has started
   var cur = null;
@@ -146,16 +328,19 @@ function render(scored, data) {
 
   var nowHtml = "";
   if (cur) {
-    nowHtml += '<div class="pill" style="background:' + COLORS[cur.color] + '">' + cur.rating + '</div>';
-    nowHtml += '<div class="stat">Face <b>' + fmt1(cur.face_ft) + ' ft</b></div>';
-    nowHtml += '<div class="stat">Wind <b>' + fmt0(cur.wind_kt) + ' kt ' + compass(cur.wind_from_deg) + '</b></div>';
-    nowHtml += '<div class="stat">Tide <b>' + fmt1(cur.tide_ft) + ' ft</b></div>';
+    nowHtml += '<div class="pill" style="background:' + colorOf(cur) + '">' + (cur.rating || "--") + '</div>';
+    nowHtml += '<div class="stat">Face<b>' + fmt1(cur.face_ft) + ' ft</b></div>';
+    nowHtml += '<div class="stat">Swell<b>' + fmt1(cur.swell_ft) + ' ft · ' + fmt0(cur.period_s) + ' s · ' + degText(cur.sdir) + '</b></div>';
+    nowHtml += '<div class="stat">Wind<b>' + fmt0(cur.wind_kt) + ' kt ' + compass(cur.wind_from_deg) + '</b></div>';
+    nowHtml += '<div class="stat">Tide<b>' + fmt1(cur.tide_ft) + ' ft</b></div>';
   }
   if (nextTide) {
-    nowHtml += '<div class="stat">Next ' + (nextTide.type === "high" ? "high" : "low") + ' <b>' +
+    nowHtml += '<div class="stat">Next ' + (nextTide.type === "high" ? "high" : "low") + '<b>' +
                nextTide.time.slice(11, 16) + ' · ' + nextTide.height_ft.toFixed(1) + ' ft</b></div>';
   }
   document.getElementById("now").innerHTML = nowHtml;
+
+  document.getElementById("map").innerHTML = drawMap(cur);
 
   // Group scored hours by day, then by hour
   var byDay = {};
@@ -166,53 +351,14 @@ function render(scored, data) {
     byDay[d][hourOf(r.time)] = r;
   });
 
-  var html = "";
-  order.forEach(function (d) {
-    var label = new Date(d + "T12:00").toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+  document.getElementById("d0").innerHTML = order[0] ? bigCard(order[0], byDay[order[0]], tides, "Today") : "";
+  document.getElementById("d1").innerHTML = order[1] ? bigCard(order[1], byDay[order[1]], tides, "Tomorrow") : "";
 
-    // Tide times for this day
-    var dayTides = tides.filter(function (p) { return p.time.slice(0, 10) === d; }).map(function (p) {
-      return (p.type === "high" ? "▲ " : "▼ ") + p.time.slice(11, 16) + " " + p.height_ft.toFixed(1) + " ft";
-    }).join("  ·  ");
-
-    var head = "<tr><th class='row-label'></th>";
-    SLOTS.forEach(function (h) { head += "<th>" + slotLabel(h) + "</th>"; });
-    head += "</tr>";
-
-    var rows = { face: "", period: "", rate: "", wind: "", tide: "" };
-    var names = { face: "Face (ft)", period: "Period", rate: "Rating", wind: "Wind", tide: "Tide (ft)" };
-
-    SLOTS.forEach(function (h) {
-      var r = byDay[d][h];
-      if (!r) {
-        rows.face += "<td>--</td>"; rows.period += "<td>--</td>"; rows.rate += "<td>--</td>";
-        rows.wind += "<td>--</td>"; rows.tide += "<td>--</td>";
-        return;
-      }
-      var ws = windScore(r.wind_kt, r.wind_from_deg);
-      var windColor = ws === null ? "#ddd" : COLORS[SCALE[ws]];
-      rows.face += "<td><div class='face'>" + fmt1(r.face_ft) + "</div></td>";
-      rows.period += "<td>" + fmt0(r.period_s) + "s</td>";
-      rows.rate += "<td><div class='bar' style='background:" + COLORS[r.color] + "' title='" + r.rating + "'></div></td>";
-      rows.wind += "<td><div class='wind' style='background:" + windColor + "'>" +
-                   fmt0(r.wind_kt) + " kt " + compass(r.wind_from_deg) + "</div>" +
-                   "<div class='sub'>" + windLabel(r.wind_kt, r.wind_from_deg) + "</div></td>";
-      rows.tide += "<td>" + fmt1(r.tide_ft) + "</td>";
-    });
-
-    var body = "";
-    ["face", "period", "rate", "wind", "tide"].forEach(function (k) {
-      body += "<tr><th class='row-label'>" + names[k] + "</th>" + rows[k] + "</tr>";
-    });
-
-    html += "<div class='card'>" +
-            "<div class='day-h'><div class='day-name'>" + label + "</div>" +
-            "<div class='tides'>" + dayTides + "</div></div>" +
-            "<table>" + head + body + "</table>" +
-            "</div>";
+  var weekHtml = "";
+  order.slice(2).forEach(function (d) {
+    weekHtml += smallCard(d, byDay[d], tides);
   });
-
-  document.getElementById("days").innerHTML = html;
+  document.getElementById("week").innerHTML = weekHtml;
 }
 
 load();
