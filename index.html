@@ -17,10 +17,15 @@
   .stat b { display: block; color: #fff; font-size: 16px; font-weight: 600; }
 
   .layout { display: grid; grid-template-columns: 330px 1fr; gap: 14px; padding: 14px; align-items: start; }
-  .mapcard { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 10px; position: sticky; top: 14px; }
+  .left { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 14px; }
+  .mapcard { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 10px; }
   .mapcard h3 { margin: 2px 0 6px; font-size: 12px; color: #777; letter-spacing: 1px; text-transform: uppercase; }
   .maplegend { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
   .maplegend span { font-size: 10px; padding: 3px 6px; border-radius: 3px; color: #000; }
+  .lcard { background: #1c2633; color: #fff; border-radius: 10px; padding: 10px; }
+  .lcard h3 { margin: 2px 0 6px; font-size: 12px; color: #9fb0c3; letter-spacing: 1px; text-transform: uppercase; }
+  .lcap { font-size: 13px; color: #dfe7f0; margin-top: 6px; }
+  .lsrc { font-size: 10px; color: #7d8ea3; margin-top: 3px; }
 
   .main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .big { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 12px 14px; }
@@ -50,7 +55,7 @@
 
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; }
-    .mapcard { position: static; }
+    .left { position: static; }
     .week { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
@@ -66,9 +71,17 @@
 </div>
 
 <div class="layout">
-  <div class="mapcard">
-    <h3>Now · 1 mile around</h3>
-    <div id="map"></div>
+  <div class="left">
+    <div class="mapcard">
+      <h3>Now · 1 mile around</h3>
+      <div id="map"></div>
+    </div>
+    <div class="lcard">
+      <h3>Lightning · 15 mile radius</h3>
+      <div id="lmap"></div>
+      <div class="lcap" id="lcap"></div>
+      <div class="lsrc">Source: NOAA GOES-19 GLM satellite</div>
+    </div>
   </div>
   <div class="main">
     <div class="big" id="d0"></div>
@@ -98,14 +111,19 @@ var SCALE = ["red", "orange", "yellow", "light green", "dark green"];
 var SLOTS = [6, 9, 12, 15, 18, 21];
 var BEACH_FACING = 100;
 var OFFSHORE_FROM = 280;
+var CENTER_LAT = 40.0215;
+var CENTER_LON = -74.0644;
+var LIGHT_RADIUS_KM = 15 * 1.60934;
 
 function load() {
   var ts = Date.now();
   Promise.all([
     fetch("scored.json?t=" + ts).then(function (r) { return r.json(); }),
-    fetch("forecast.json?t=" + ts).then(function (r) { return r.json(); })
+    fetch("forecast.json?t=" + ts).then(function (r) { return r.json(); }),
+    fetch("lightning.json?t=" + ts).then(function (r) { return r.json(); }).catch(function () { return null; })
   ]).then(function (res) {
     render(res[0], res[1]);
+    drawLightning(res[2]);
     document.getElementById("status").textContent = "";
   }).catch(function (e) {
     document.getElementById("status").textContent = "Could not load data: " + e;
@@ -133,8 +151,6 @@ function fmt0(x) { return (x === null || x === undefined) ? "--" : Math.round(x)
 function hourOf(t) { return parseInt(t.slice(11, 13), 10); }
 function dayOf(t) { return t.slice(0, 10); }
 function colorOf(r) { return (r && r.color) ? COLORS[r.color] : "#ddd"; }
-function pad(n) { return n < 10 ? "0" + n : "" + n; }
-function localKey(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
 
 function dateLabel(d) {
   return new Date(d + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
@@ -190,7 +206,7 @@ function swellColor(ft) {
   return "#1f5fb3";
 }
 
-// Draw an arrow from (x, y) pointing toward toDeg (compass degrees), length len
+// Draw an arrow centered at (x, y) pointing toward toDeg (compass degrees)
 function arrow(x, y, toDeg, len, color, marker, width) {
   var th = toDeg * Math.PI / 180;
   var dx = Math.sin(th) * len / 2;
@@ -223,7 +239,6 @@ function drawMap(cur) {
   svg += '<line x1="282" y1="28" x2="282" y2="44" stroke="#333" stroke-width="1.5"/>';
 
   if (cur) {
-    // Wind arrows: length = speed, direction = where the wind blows toward
     var pts = [[55, 55], [150, 42], [55, 150], [55, 245], [150, 262]];
     if (cur.wind_kt !== null && cur.wind_kt !== undefined && cur.wind_from_deg !== null && cur.wind_from_deg !== undefined && cur.wind_kt > 0) {
       var len = Math.min(60, 12 + cur.wind_kt * 1.8);
@@ -232,7 +247,6 @@ function drawMap(cur) {
         svg += arrow(p[0], p[1], to, len, "#111", "ah", 3);
       });
     }
-    // Swell arrow: points where the swell is traveling (from direction + 180)
     if (cur.sdir !== null && cur.sdir !== undefined) {
       var swellTo = (cur.sdir + 180) % 360;
       svg += arrow(250, 150, swellTo, 56, "#0d47a1", "sh", 4);
@@ -252,6 +266,44 @@ function drawMap(cur) {
     '<div class="sm" style="margin-top:6px">Arrow length = wind speed. Wind arrows point where the wind is blowing. Blue arrow = swell travel direction.</div>';
 
   return svg + legend;
+}
+
+function drawLightning(L) {
+  var el = document.getElementById("lmap");
+  var cap = document.getElementById("lcap");
+  if (!L) {
+    el.innerHTML = '<div class="sm" style="color:#9fb0c3">Lightning data not available yet.</div>';
+    cap.textContent = "";
+    return;
+  }
+
+  var svg = '<svg viewBox="0 0 300 300" width="100%" style="display:block">';
+  svg += '<rect width="300" height="300" fill="#1c2633"/>';
+  svg += '<circle cx="150" cy="150" r="140" fill="none" stroke="#3d4b5c" stroke-width="1.5"/>';
+  svg += '<circle cx="150" cy="150" r="70" fill="none" stroke="#3d4b5c" stroke-dasharray="4 4"/>';
+  svg += '<text x="150" y="80" font-size="10" text-anchor="middle" fill="#8aa0b6">7.5 mi</text>';
+  svg += '<text x="150" y="12" font-size="10" text-anchor="middle" fill="#8aa0b6">15 mi</text>';
+  svg += '<circle cx="150" cy="150" r="4" fill="#fff"/>';
+
+  (L.strikes || []).forEach(function (p) {
+    var dyKm = (p[0] - CENTER_LAT) * 111.2;
+    var dxKm = (p[1] - CENTER_LON) * 111.2 * Math.cos(CENTER_LAT * Math.PI / 180);
+    var x = 150 + dxKm / LIGHT_RADIUS_KM * 140;
+    var y = 150 - dyKm / LIGHT_RADIUS_KM * 140;
+    svg += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.5" fill="#ffd600" stroke="#7a6200" stroke-width="0.5"/>';
+  });
+  svg += '</svg>';
+  el.innerHTML = svg;
+
+  var n = L.count || 0;
+  var when = "last " + (L.window_min || 30) + " min";
+  if (L.error) {
+    cap.textContent = "Lightning update failed";
+  } else if (n === 0) {
+    cap.textContent = "No strikes in the " + when + " within 15 mi";
+  } else {
+    cap.textContent = n + (n === 1 ? " strike" : " strikes") + " in the " + when + " within 15 mi";
+  }
 }
 
 function bigCard(d, hours, tides, title) {
@@ -314,13 +366,11 @@ function render(scored, data) {
 
   document.getElementById("upd").textContent = "Refreshed " + (data.generated || "");
 
-  // Current hour: the last scored hour that has started
   var cur = null;
   for (var j = 0; j < scored.length; j++) {
     if (new Date(scored[j].time) <= now) { cur = scored[j]; } else { break; }
   }
 
-  // Next tide after now
   var nextTide = null;
   for (var i = 0; i < tides.length; i++) {
     if (new Date(tides[i].time.replace(" ", "T")) > now) { nextTide = tides[i]; break; }
@@ -342,7 +392,6 @@ function render(scored, data) {
 
   document.getElementById("map").innerHTML = drawMap(cur);
 
-  // Group scored hours by day, then by hour
   var byDay = {};
   var order = [];
   scored.forEach(function (r) {
