@@ -5,28 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mantoloking Surf</title>
 <style>
-  body { margin: 0; padding: 20px; background: #111; color: #eee; font-family: -apple-system, Helvetica, Arial, sans-serif; }
-  h1 { margin: 0 0 4px; font-size: 30px; }
-  .sub { color: #999; font-size: 15px; margin-bottom: 18px; }
-  .cards { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-  .card { background: #1d1d1d; border-radius: 12px; padding: 12px 16px; min-width: 150px; }
-  .card .label { color: #999; font-size: 14px; }
-  .card .val { font-size: 26px; font-weight: bold; margin-top: 4px; }
-  .day { margin-bottom: 14px; }
-  .day-name { font-size: 16px; margin-bottom: 4px; }
-  .strip { display: flex; gap: 2px; }
-  .cell { flex: 1; height: 42px; border-radius: 3px; }
-  .hours { display: flex; justify-content: space-between; font-size: 12px; color: #888; margin-top: 3px; }
-  .legend { margin-top: 20px; }
-  .legend span { display: inline-block; padding: 4px 10px; margin: 0 6px 6px 0; border-radius: 4px; color: #000; font-size: 14px; }
-  #status { color: #f88; margin-top: 10px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f3f3f1; color: #1c1c1c; font-family: -apple-system, Helvetica, Arial, sans-serif; }
+
+  .top { background: #1c1c1c; color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .place { font-size: 26px; font-weight: 700; }
+  .updated { font-size: 11px; color: #aaa; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 2px; }
+  .now { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .pill { padding: 8px 14px; border-radius: 6px; color: #000; font-weight: 700; font-size: 18px; }
+  .stat { font-size: 14px; color: #bbb; }
+  .stat b { color: #fff; font-size: 17px; font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 14px; padding: 16px; }
+  .card { background: #fff; border: 1px solid #e2e2df; border-radius: 10px; padding: 12px 14px; }
+  .day-h { border-bottom: 1px solid #e2e2df; padding-bottom: 8px; margin-bottom: 8px; }
+  .day-name { font-size: 18px; font-weight: 700; }
+  .tides { font-size: 13px; color: #777; margin-top: 3px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { font-weight: normal; color: #8a8a8a; font-size: 12px; padding: 4px 0; text-align: center; }
+  td { text-align: center; padding: 5px 0; vertical-align: middle; }
+  th.row-label { text-align: left; width: 62px; }
+  .face { font-size: 18px; font-weight: 700; }
+  .bar { height: 8px; border-radius: 4px; margin: 0 3px; }
+  .wind { border-radius: 6px; padding: 5px 2px; font-size: 12px; color: #000; font-weight: 600; margin: 0 2px; }
+  .sub { font-size: 11px; color: #8a8a8a; margin-top: 2px; }
+
+  .legend { padding: 0 16px 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .legend span { font-size: 13px; padding: 5px 10px; border-radius: 5px; color: #000; }
+  #status { padding: 0 16px 16px; color: #b00; }
 </style>
 </head>
 <body>
-<h1>Mantoloking, NJ</h1>
-<div class="sub" id="updated">Loading...</div>
-<div class="cards" id="now"></div>
-<div id="days"></div>
+
+<div class="top">
+  <div>
+    <div class="place">Mantoloking, NJ</div>
+    <div class="updated" id="updated">Loading...</div>
+  </div>
+  <div class="now" id="now"></div>
+</div>
+
+<div class="grid" id="days"></div>
+
 <div class="legend">
   <span style="background:#e53935">Very poor / flat</span>
   <span style="background:#fb8c00">Poor</span>
@@ -44,6 +65,10 @@ var COLORS = {
   "light green": "#9ccc65",
   "dark green": "#2e7d32"
 };
+var SCALE = ["red", "orange", "yellow", "light green", "dark green"];
+var SLOTS = [6, 9, 12, 15, 18, 21];
+var BEACH_FACING = 100;
+var OFFSHORE_FROM = 280;
 
 function load() {
   var ts = Date.now();
@@ -58,14 +83,56 @@ function load() {
   });
 }
 
+function angleDiff(a, b) {
+  var d = Math.abs(a - b) % 360;
+  return Math.min(d, 360 - d);
+}
+
+function compass(deg) {
+  if (deg === null || deg === undefined) { return ""; }
+  var n = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+  return n[Math.round(deg / 45) % 8];
+}
+
+function fmt1(x) { return (x === null || x === undefined) ? "--" : x.toFixed(1); }
+function fmt0(x) { return (x === null || x === undefined) ? "--" : Math.round(x); }
+function hourOf(t) { return parseInt(t.slice(11, 13), 10); }
+function dayOf(t) { return t.slice(0, 10); }
+
+function windLabel(kt, deg) {
+  if (kt === null || deg === null) { return ""; }
+  if (angleDiff(deg, OFFSHORE_FROM) <= 45) { return "Offshore"; }
+  if (angleDiff(deg, BEACH_FACING) <= 45) { return "Onshore"; }
+  return "Cross-shore";
+}
+
+// Score the wind alone (0 to 4) so it uses the same color scale as the rating
+function windScore(kt, deg) {
+  if (kt === null || kt === undefined || deg === null || deg === undefined) { return null; }
+  var label = windLabel(kt, deg);
+  if (label === "Offshore") { return kt <= 10 ? 4 : 3; }
+  if (label === "Onshore") {
+    if (kt <= 8) { return 2; }
+    if (kt <= 12) { return 1; }
+    return 0;
+  }
+  if (kt <= 10) { return 3; }
+  if (kt <= 15) { return 2; }
+  return 1;
+}
+
+function slotLabel(h) {
+  if (h === 12) { return "12p"; }
+  if (h > 12) { return (h - 12) + "p"; }
+  return h + "a";
+}
+
 function render(scored, data) {
   var now = new Date();
-  var buoy = data.buoy || {};
   var tides = data.tides || [];
+  document.getElementById("updated").textContent = "Refreshed " + (data.generated || "");
 
-  document.getElementById("updated").textContent = "Updated " + (data.generated || "");
-
-  // Current hour: the last scored hour that has already started
+  // Current hour: the last scored hour that has started
   var cur = null;
   for (var j = 0; j < scored.length; j++) {
     if (new Date(scored[j].time) <= now) { cur = scored[j]; } else { break; }
@@ -78,47 +145,74 @@ function render(scored, data) {
   }
 
   var nowHtml = "";
-  nowHtml += card("Rating", cur && cur.rating ? cur.rating : "--", cur && cur.color ? COLORS[cur.color] : "#333");
-  nowHtml += card("Buoy swell", fmt(buoy.wave_height_ft) + " ft", "#1d1d1d");
-  nowHtml += card("Buoy period", fmt(buoy.dominant_period_s) + " s", "#1d1d1d");
-  nowHtml += card("Buoy wind", fmt(buoy.wind_speed_kt) + " kt", "#1d1d1d");
-  nowHtml += card("Next tide", nextTide ? (nextTide.type + " " + nextTide.height_ft + " ft") : "--", "#1d1d1d");
-  nowHtml += card("Next tide time", nextTide ? nextTide.time.slice(11) : "--", "#1d1d1d");
+  if (cur) {
+    nowHtml += '<div class="pill" style="background:' + COLORS[cur.color] + '">' + cur.rating + '</div>';
+    nowHtml += '<div class="stat">Face <b>' + fmt1(cur.face_ft) + ' ft</b></div>';
+    nowHtml += '<div class="stat">Wind <b>' + fmt0(cur.wind_kt) + ' kt ' + compass(cur.wind_from_deg) + '</b></div>';
+    nowHtml += '<div class="stat">Tide <b>' + fmt1(cur.tide_ft) + ' ft</b></div>';
+  }
+  if (nextTide) {
+    nowHtml += '<div class="stat">Next ' + (nextTide.type === "high" ? "high" : "low") + ' <b>' +
+               nextTide.time.slice(11, 16) + ' · ' + nextTide.height_ft.toFixed(1) + ' ft</b></div>';
+  }
   document.getElementById("now").innerHTML = nowHtml;
 
-  // Group the hourly scores by day
-  var days = {};
+  // Group scored hours by day, then by hour
+  var byDay = {};
   var order = [];
   scored.forEach(function (r) {
-    var d = r.time.slice(0, 10);
-    if (!days[d]) { days[d] = []; order.push(d); }
-    days[d].push(r);
+    var d = dayOf(r.time);
+    if (!byDay[d]) { byDay[d] = {}; order.push(d); }
+    byDay[d][hourOf(r.time)] = r;
   });
 
   var html = "";
   order.forEach(function (d) {
-    var dt = new Date(d + "T12:00");
-    var label = dt.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
-    var cells = [];
-    for (var h = 0; h < 24; h++) { cells.push("#333"); }
-    days[d].forEach(function (r) {
-      var h = parseInt(r.time.slice(11, 13), 10);
-      cells[h] = r.color ? COLORS[r.color] : "#333";
+    var label = new Date(d + "T12:00").toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+
+    // Tide times for this day
+    var dayTides = tides.filter(function (p) { return p.time.slice(0, 10) === d; }).map(function (p) {
+      return (p.type === "high" ? "▲ " : "▼ ") + p.time.slice(11, 16) + " " + p.height_ft.toFixed(1) + " ft";
+    }).join("  ·  ");
+
+    var head = "<tr><th class='row-label'></th>";
+    SLOTS.forEach(function (h) { head += "<th>" + slotLabel(h) + "</th>"; });
+    head += "</tr>";
+
+    var rows = { face: "", period: "", rate: "", wind: "", tide: "" };
+    var names = { face: "Face (ft)", period: "Period", rate: "Rating", wind: "Wind", tide: "Tide (ft)" };
+
+    SLOTS.forEach(function (h) {
+      var r = byDay[d][h];
+      if (!r) {
+        rows.face += "<td>--</td>"; rows.period += "<td>--</td>"; rows.rate += "<td>--</td>";
+        rows.wind += "<td>--</td>"; rows.tide += "<td>--</td>";
+        return;
+      }
+      var ws = windScore(r.wind_kt, r.wind_from_deg);
+      var windColor = ws === null ? "#ddd" : COLORS[SCALE[ws]];
+      rows.face += "<td><div class='face'>" + fmt1(r.face_ft) + "</div></td>";
+      rows.period += "<td>" + fmt0(r.period_s) + "s</td>";
+      rows.rate += "<td><div class='bar' style='background:" + COLORS[r.color] + "' title='" + r.rating + "'></div></td>";
+      rows.wind += "<td><div class='wind' style='background:" + windColor + "'>" +
+                   fmt0(r.wind_kt) + " kt " + compass(r.wind_from_deg) + "</div>" +
+                   "<div class='sub'>" + windLabel(r.wind_kt, r.wind_from_deg) + "</div></td>";
+      rows.tide += "<td>" + fmt1(r.tide_ft) + "</td>";
     });
-    html += '<div class="day"><div class="day-name">' + label + '</div><div class="strip">';
-    cells.forEach(function (c) { html += '<div class="cell" style="background:' + c + '"></div>'; });
-    html += '</div><div class="hours"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></div>';
+
+    var body = "";
+    ["face", "period", "rate", "wind", "tide"].forEach(function (k) {
+      body += "<tr><th class='row-label'>" + names[k] + "</th>" + rows[k] + "</tr>";
+    });
+
+    html += "<div class='card'>" +
+            "<div class='day-h'><div class='day-name'>" + label + "</div>" +
+            "<div class='tides'>" + dayTides + "</div></div>" +
+            "<table>" + head + body + "</table>" +
+            "</div>";
   });
+
   document.getElementById("days").innerHTML = html;
-}
-
-function card(label, value, bg) {
-  return '<div class="card" style="background:' + bg + '"><div class="label">' + label +
-         '</div><div class="val">' + value + '</div></div>';
-}
-
-function fmt(x) {
-  return (x === null || x === undefined) ? "--" : x;
 }
 
 load();
