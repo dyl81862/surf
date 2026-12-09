@@ -128,12 +128,16 @@ def main():
     )
 
     results = []
+        results = []
     for row in forecast:
         t = datetime.strptime(row["time"], "%Y-%m-%dT%H:%M")
         tide_ft = tide_at(t, events)
+        swell_ft = row.get("swell_height_ft")
+        period = row.get("swell_period_s")
+        face_ft = estimate_face_ft(swell_ft, period)
         score, reasons = score_hour(
-            row.get("swell_height_ft"),
-            row.get("swell_period_s"),
+            face_ft,
+            period,
             row.get("swell_direction_deg"),
             row.get("wind_speed_kt"),
             row.get("wind_direction_deg"),
@@ -141,8 +145,9 @@ def main():
         )
         results.append({
             "time": row["time"],
-            "swell_ft": row.get("swell_height_ft"),
-            "period_s": row.get("swell_period_s"),
+            "swell_ft": swell_ft,
+            "face_ft": face_ft,
+            "period_s": period,
             "wind_kt": row.get("wind_speed_kt"),
             "wind_from_deg": row.get("wind_direction_deg"),
             "tide_ft": None if tide_ft is None else round(tide_ft, 2),
