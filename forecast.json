@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T14:45+00:00",
+  "generated": "2026-12-17T15:27+00:00",
   "location": "Mantoloking, NJ",
   "sources": {
     "tide_station": "8531680",
@@ -1510,10 +1510,10 @@
     }
   ],
   "buoy": {
-    "observed_utc": "2026-12-17T13:30:00+00:00",
-    "wave_height_ft": 4.27,
-    "dominant_period_s": 4.0,
-    "wave_direction_deg": 285.0,
+    "observed_utc": "2026-12-17T15:00:00+00:00",
+    "wave_height_ft": 3.94,
+    "dominant_period_s": 9.0,
+    "wave_direction_deg": 163.0,
     "wind_speed_kt": null,
     "wind_direction_deg": null
   }
