@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T13:53+00:00",
+  "generated": "2026-12-17T14:45+00:00",
   "location": "Mantoloking, NJ",
   "sources": {
     "tide_station": "8531680",
@@ -225,7 +225,7 @@
       "swell_height_ft": 1.84,
       "swell_period_s": 8.7,
       "swell_direction_deg": 141,
-      "wind_speed_kt": 6.9,
+      "wind_speed_kt": 7.3,
       "wind_direction_deg": 263
     },
     {
@@ -233,152 +233,152 @@
       "swell_height_ft": 1.77,
       "swell_period_s": 8.65,
       "swell_direction_deg": 141,
-      "wind_speed_kt": 7.1,
-      "wind_direction_deg": 269
+      "wind_speed_kt": 8.1,
+      "wind_direction_deg": 275
     },
     {
       "time": "2026-12-17T09:00",
       "swell_height_ft": 1.64,
       "swell_period_s": 8.6,
       "swell_direction_deg": 140,
-      "wind_speed_kt": 6.6,
-      "wind_direction_deg": 283
+      "wind_speed_kt": 7.8,
+      "wind_direction_deg": 277
     },
     {
       "time": "2026-12-17T10:00",
       "swell_height_ft": 1.57,
       "swell_period_s": 8.55,
       "swell_direction_deg": 140,
-      "wind_speed_kt": 4.9,
-      "wind_direction_deg": 294
+      "wind_speed_kt": 6.2,
+      "wind_direction_deg": 286
     },
     {
       "time": "2026-12-17T11:00",
       "swell_height_ft": 1.64,
       "swell_period_s": 8.5,
       "swell_direction_deg": 139,
-      "wind_speed_kt": 2.9,
-      "wind_direction_deg": 281
+      "wind_speed_kt": 5.2,
+      "wind_direction_deg": 285
     },
     {
       "time": "2026-12-17T12:00",
       "swell_height_ft": 1.64,
       "swell_period_s": 8.4,
       "swell_direction_deg": 138,
-      "wind_speed_kt": 2.0,
-      "wind_direction_deg": 211
+      "wind_speed_kt": 2.5,
+      "wind_direction_deg": 323
     },
     {
       "time": "2026-12-17T13:00",
       "swell_height_ft": 1.71,
       "swell_period_s": 8.35,
       "swell_direction_deg": 137,
-      "wind_speed_kt": 5.8,
-      "wind_direction_deg": 181
+      "wind_speed_kt": 2.0,
+      "wind_direction_deg": 166
     },
     {
       "time": "2026-12-17T14:00",
       "swell_height_ft": 1.71,
       "swell_period_s": 8.35,
       "swell_direction_deg": 137,
-      "wind_speed_kt": 8.0,
-      "wind_direction_deg": 182
+      "wind_speed_kt": 4.7,
+      "wind_direction_deg": 170
     },
     {
       "time": "2026-12-17T15:00",
       "swell_height_ft": 1.71,
       "swell_period_s": 8.3,
       "swell_direction_deg": 137,
-      "wind_speed_kt": 9.5,
-      "wind_direction_deg": 192
+      "wind_speed_kt": 8.8,
+      "wind_direction_deg": 182
     },
     {
       "time": "2026-12-17T16:00",
       "swell_height_ft": 1.71,
       "swell_period_s": 8.3,
       "swell_direction_deg": 137,
-      "wind_speed_kt": 8.4,
-      "wind_direction_deg": 199
+      "wind_speed_kt": 9.5,
+      "wind_direction_deg": 198
     },
     {
       "time": "2026-12-17T17:00",
       "swell_height_ft": 1.71,
       "swell_period_s": 8.25,
       "swell_direction_deg": 137,
-      "wind_speed_kt": 8.0,
-      "wind_direction_deg": 209
+      "wind_speed_kt": 7.9,
+      "wind_direction_deg": 205
     },
     {
       "time": "2026-12-17T18:00",
       "swell_height_ft": 1.77,
       "swell_period_s": 8.2,
       "swell_direction_deg": 137,
-      "wind_speed_kt": 8.1,
-      "wind_direction_deg": 216
+      "wind_speed_kt": 7.7,
+      "wind_direction_deg": 211
     },
     {
       "time": "2026-12-17T19:00",
       "swell_height_ft": 1.77,
       "swell_period_s": 8.15,
       "swell_direction_deg": 137,
-      "wind_speed_kt": 6.6,
-      "wind_direction_deg": 226
+      "wind_speed_kt": 8.1,
+      "wind_direction_deg": 222
     },
     {
       "time": "2026-12-17T20:00",
       "swell_height_ft": 1.77,
       "swell_period_s": 8.1,
       "swell_direction_deg": 137,
-      "wind_speed_kt": 4.9,
-      "wind_direction_deg": 248
+      "wind_speed_kt": 6.1,
+      "wind_direction_deg": 237
     },
     {
       "time": "2026-12-17T21:00",
       "swell_height_ft": 1.84,
       "swell_period_s": 8.05,
       "swell_direction_deg": 137,
-      "wind_speed_kt": 4.8,
-      "wind_direction_deg": 271
+      "wind_speed_kt": 4.2,
+      "wind_direction_deg": 269
     },
     {
       "time": "2026-12-17T22:00",
       "swell_height_ft": 1.84,
       "swell_period_s": 8.0,
       "swell_direction_deg": 137,
-      "wind_speed_kt": 3.5,
-      "wind_direction_deg": 294
+      "wind_speed_kt": 3.8,
+      "wind_direction_deg": 273
     },
     {
       "time": "2026-12-17T23:00",
       "swell_height_ft": 1.84,
       "swell_period_s": 8.0,
       "swell_direction_deg": 137,
-      "wind_speed_kt": 3.4,
-      "wind_direction_deg": 308
+      "wind_speed_kt": 3.6,
+      "wind_direction_deg": 272
     },
     {
       "time": "2026-12-18T00:00",
       "swell_height_ft": 1.9,
       "swell_period_s": 7.95,
       "swell_direction_deg": 137,
-      "wind_speed_kt": 3.6,
-      "wind_direction_deg": 300
+      "wind_speed_kt": 4.1,
+      "wind_direction_deg": 268
     },
     {
       "time": "2026-12-18T01:00",
       "swell_height_ft": 1.9,
       "swell_period_s": 7.95,
       "swell_direction_deg": 137,
-      "wind_speed_kt": 3.5,
-      "wind_direction_deg": 336
+      "wind_speed_kt": 3.7,
+      "wind_direction_deg": 276
     },
     {
       "time": "2026-12-18T02:00",
       "swell_height_ft": 1.9,
       "swell_period_s": 7.9,
       "swell_direction_deg": 137,
-      "wind_speed_kt": 3.5,
-      "wind_direction_deg": 318
+      "wind_speed_kt": 2.9,
+      "wind_direction_deg": 288
     },
     {
       "time": "2026-12-18T03:00",
@@ -386,71 +386,71 @@
       "swell_period_s": 7.9,
       "swell_direction_deg": 136,
       "wind_speed_kt": 3.0,
-      "wind_direction_deg": 330
+      "wind_direction_deg": 300
     },
     {
       "time": "2026-12-18T04:00",
       "swell_height_ft": 1.97,
       "swell_period_s": 7.85,
       "swell_direction_deg": 136,
-      "wind_speed_kt": 4.1,
-      "wind_direction_deg": 316
+      "wind_speed_kt": 2.9,
+      "wind_direction_deg": 281
     },
     {
       "time": "2026-12-18T05:00",
       "swell_height_ft": 1.97,
       "swell_period_s": 7.8,
       "swell_direction_deg": 136,
-      "wind_speed_kt": 3.7,
-      "wind_direction_deg": 288
+      "wind_speed_kt": 4.4,
+      "wind_direction_deg": 261
     },
     {
       "time": "2026-12-18T06:00",
       "swell_height_ft": 2.03,
       "swell_period_s": 7.75,
       "swell_direction_deg": 135,
-      "wind_speed_kt": 3.3,
-      "wind_direction_deg": 305
+      "wind_speed_kt": 5.3,
+      "wind_direction_deg": 249
     },
     {
       "time": "2026-12-18T07:00",
       "swell_height_ft": 2.03,
       "swell_period_s": 7.75,
       "swell_direction_deg": 135,
-      "wind_speed_kt": 3.1,
-      "wind_direction_deg": 277
+      "wind_speed_kt": 5.1,
+      "wind_direction_deg": 252
     },
     {
       "time": "2026-12-18T08:00",
       "swell_height_ft": 2.03,
       "swell_period_s": 7.75,
       "swell_direction_deg": 135,
-      "wind_speed_kt": 2.9,
-      "wind_direction_deg": 281
+      "wind_speed_kt": 4.7,
+      "wind_direction_deg": 255
     },
     {
       "time": "2026-12-18T09:00",
       "swell_height_ft": 2.03,
       "swell_period_s": 7.8,
       "swell_direction_deg": 134,
-      "wind_speed_kt": 2.7,
-      "wind_direction_deg": 254
+      "wind_speed_kt": 4.8,
+      "wind_direction_deg": 244
     },
     {
       "time": "2026-12-18T10:00",
       "swell_height_ft": 2.03,
       "swell_period_s": 7.8,
       "swell_direction_deg": 134,
-      "wind_speed_kt": 4.1,
-      "wind_direction_deg": 240
+      "wind_speed_kt": 5.1,
+      "wind_direction_deg": 252
     },
     {
       "time": "2026-12-18T11:00",
       "swell_height_ft": 2.03,
       "swell_period_s": 7.8,
       "swell_direction_deg": 133,
-      "wind_speed_kt": 5.8,
-      "wind_direction_deg": 248
+      "wind_speed_kt": 5.5,
+      "wind_direction_deg": 245
     },
     {
       "time": "2026-12-18T12:00",
@@ -458,46 +458,46 @@
       "swell_period_s": 7.85,
       "swell_direction_deg": 133,
       "wind_speed_kt": 6.5,
-      "wind_direction_deg": 248
+      "wind_direction_deg": 241
     },
     {
       "time": "2026-12-18T13:00",
       "swell_height_ft": 2.03,
       "swell_period_s": 7.85,
       "swell_direction_deg": 132,
-      "wind_speed_kt": 7.2,
-      "wind_direction_deg": 257
+      "wind_speed_kt": 6.8,
+      "wind_direction_deg": 248
     },
     {
       "time": "2026-12-18T14:00",
       "swell_height_ft": 2.03,
       "swell_period_s": 7.9,
       "swell_direction_deg": 131,
-      "wind_speed_kt": 7.4,
-      "wind_direction_deg": 265
+      "wind_speed_kt": 7.7,
+      "wind_direction_deg": 257
     },
     {
       "time": "2026-12-18T15:00",
       "swell_height_ft": 2.03,
       "swell_period_s": 7.95,
       "swell_direction_deg": 131,
-      "wind_speed_kt": 7.3,
-      "wind_direction_deg": 264
+      "wind_speed_kt": 7.6,
+      "wind_direction_deg": 262
     },
     {
       "time": "2026-12-18T16:00",
       "swell_height_ft": 2.03,
       "swell_period_s": 8.0,
       "swell_direction_deg": 130,
-      "wind_speed_kt": 6.5,
-      "wind_direction_deg": 269
+      "wind_speed_kt": 7.1,
+      "wind_direction_deg": 259
     },
     {
       "time": "2026-12-18T17:00",
       "swell_height_ft": 1.97,
       "swell_period_s": 8.0,
       "swell_direction_deg": 130,
-      "wind_speed_kt": 6.1,
+      "wind_speed_kt": 6.5,
       "wind_direction_deg": 258
     },
     {
@@ -505,112 +505,112 @@
       "swell_height_ft": 1.97,
       "swell_period_s": 7.9,
       "swell_direction_deg": 129,
-      "wind_speed_kt": 7.8,
-      "wind_direction_deg": 248
+      "wind_speed_kt": 7.4,
+      "wind_direction_deg": 265
     },
     {
       "time": "2026-12-18T19:00",
       "swell_height_ft": 1.9,
       "swell_period_s": 7.85,
       "swell_direction_deg": 129,
-      "wind_speed_kt": 7.4,
-      "wind_direction_deg": 261
+      "wind_speed_kt": 7.3,
+      "wind_direction_deg": 259
     },
     {
       "time": "2026-12-18T20:00",
       "swell_height_ft": 1.9,
       "swell_period_s": 7.8,
       "swell_direction_deg": 129,
-      "wind_speed_kt": 8.0,
-      "wind_direction_deg": 252
+      "wind_speed_kt": 8.8,
+      "wind_direction_deg": 260
     },
     {
       "time": "2026-12-18T21:00",
       "swell_height_ft": 1.84,
       "swell_period_s": 7.7,
       "swell_direction_deg": 128,
-      "wind_speed_kt": 8.3,
-      "wind_direction_deg": 260
+      "wind_speed_kt": 7.9,
+      "wind_direction_deg": 273
     },
     {
       "time": "2026-12-18T22:00",
       "swell_height_ft": 1.84,
       "swell_period_s": 7.6,
       "swell_direction_deg": 128,
-      "wind_speed_kt": 7.8,
-      "wind_direction_deg": 279
+      "wind_speed_kt": 8.6,
+      "wind_direction_deg": 282
     },
     {
       "time": "2026-12-18T23:00",
       "swell_height_ft": 1.77,
       "swell_period_s": 7.4,
       "swell_direction_deg": 128,
-      "wind_speed_kt": 8.7,
-      "wind_direction_deg": 288
+      "wind_speed_kt": 7.8,
+      "wind_direction_deg": 289
     },
     {
       "time": "2026-12-19T00:00",
       "swell_height_ft": 1.77,
       "swell_period_s": 7.15,
       "swell_direction_deg": 129,
-      "wind_speed_kt": 8.5,
-      "wind_direction_deg": 294
+      "wind_speed_kt": 7.2,
+      "wind_direction_deg": 289
     },
     {
       "time": "2026-12-19T01:00",
       "swell_height_ft": 1.71,
       "swell_period_s": 7.2,
       "swell_direction_deg": 129,
-      "wind_speed_kt": 7.5,
-      "wind_direction_deg": 295
+      "wind_speed_kt": 6.6,
+      "wind_direction_deg": 286
     },
     {
       "time": "2026-12-19T02:00",
       "swell_height_ft": 1.84,
       "swell_period_s": 7.8,
       "swell_direction_deg": 127,
-      "wind_speed_kt": 6.7,
-      "wind_direction_deg": 300
+      "wind_speed_kt": 6.6,
+      "wind_direction_deg": 290
     },
     {
       "time": "2026-12-19T03:00",
       "swell_height_ft": 1.97,
       "swell_period_s": 8.7,
       "swell_direction_deg": 125,
-      "wind_speed_kt": 6.6,
-      "wind_direction_deg": 294
+      "wind_speed_kt": 6.4,
+      "wind_direction_deg": 297
     },
     {
       "time": "2026-12-19T04:00",
       "swell_height_ft": 2.1,
       "swell_period_s": 9.35,
       "swell_direction_deg": 123,
-      "wind_speed_kt": 6.6,
-      "wind_direction_deg": 302
+      "wind_speed_kt": 5.8,
+      "wind_direction_deg": 296
     },
     {
       "time": "2026-12-19T05:00",
       "swell_height_ft": 2.1,
       "swell_period_s": 9.6,
       "swell_direction_deg": 122,
-      "wind_speed_kt": 6.6,
-      "wind_direction_deg": 304
+      "wind_speed_kt": 5.6,
+      "wind_direction_deg": 302
     },
     {
       "time": "2026-12-19T06:00",
       "swell_height_ft": 2.1,
       "swell_period_s": 9.6,
       "swell_direction_deg": 122,
-      "wind_speed_kt": 6.1,
-      "wind_direction_deg": 305
+      "wind_speed_kt": 5.6,
+      "wind_direction_deg": 300
     },
     {
       "time": "2026-12-19T07:00",
       "swell_height_ft": 2.1,
       "swell_period_s": 9.6,
       "swell_direction_deg": 121,
-      "wind_speed_kt": 6.0,
-      "wind_direction_deg": 308
+      "wind_speed_kt": 5.8,
+      "wind_direction_deg": 307
     },
     {
       "time": "2026-12-19T08:00",
