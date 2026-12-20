@@ -1,168 +1,14 @@
 {
-  "generated": "2026-12-20T08:43+00:00",
+  "generated": "2026-12-20T09:19+00:00",
   "location": "Mantoloking, NJ",
   "sources": {
     "tide_station": "8531680",
     "buoy": "44091"
   },
-  "errors": [],
-  "tides": [
-    {
-      "time": "2026-12-20 03:42",
-      "height_ft": 4.91,
-      "type": "high"
-    },
-    {
-      "time": "2026-12-20 10:32",
-      "height_ft": 0.218,
-      "type": "low"
-    },
-    {
-      "time": "2026-12-20 16:14",
-      "height_ft": 4.036,
-      "type": "high"
-    },
-    {
-      "time": "2026-12-20 22:27",
-      "height_ft": -0.125,
-      "type": "low"
-    },
-    {
-      "time": "2026-12-21 04:42",
-      "height_ft": 5.269,
-      "type": "high"
-    },
-    {
-      "time": "2026-12-21 11:28",
-      "height_ft": -0.139,
-      "type": "low"
-    },
-    {
-      "time": "2026-12-21 17:16",
-      "height_ft": 4.212,
-      "type": "high"
-    },
-    {
-      "time": "2026-12-21 23:21",
-      "height_ft": -0.348,
-      "type": "low"
-    },
-    {
-      "time": "2026-12-22 05:39",
-      "height_ft": 5.614,
-      "type": "high"
-    },
-    {
-      "time": "2026-12-22 12:23",
-      "height_ft": -0.453,
-      "type": "low"
-    },
-    {
-      "time": "2026-12-22 18:13",
-      "height_ft": 4.425,
-      "type": "high"
-    },
-    {
-      "time": "2026-12-23 00:16",
-      "height_ft": -0.537,
-      "type": "low"
-    },
-    {
-      "time": "2026-12-23 06:33",
-      "height_ft": 5.867,
-      "type": "high"
-    },
-    {
-      "time": "2026-12-23 13:18",
-      "height_ft": -0.708,
-      "type": "low"
-    },
-    {
-      "time": "2026-12-23 19:06",
-      "height_ft": 4.607,
-      "type": "high"
-    },
-    {
-      "time": "2026-12-24 01:13",
-      "height_ft": -0.673,
-      "type": "low"
-    },
-    {
-      "time": "2026-12-24 07:25",
-      "height_ft": 5.978,
-      "type": "high"
-    },
-    {
-      "time": "2026-12-24 14:11",
-      "height_ft": -0.894,
-      "type": "low"
-    },
-    {
-      "time": "2026-12-24 20:00",
-      "height_ft": 4.724,
-      "type": "high"
-    },
-    {
-      "time": "2026-12-25 02:09",
-      "height_ft": -0.739,
-      "type": "low"
-    },
-    {
-      "time": "2026-12-25 08:18",
-      "height_ft": 5.929,
-      "type": "high"
-    },
-    {
-      "time": "2026-12-25 15:02",
-      "height_ft": -0.986,
-      "type": "low"
-    },
-    {
-      "time": "2026-12-25 20:55",
-      "height_ft": 4.769,
-      "type": "high"
-    },
-    {
-      "time": "2026-12-26 03:03",
-      "height_ft": -0.704,
-      "type": "low"
-    },
-    {
-      "time": "2026-12-26 09:12",
-      "height_ft": 5.739,
-      "type": "high"
-    },
-    {
-      "time": "2026-12-26 15:51",
-      "height_ft": -0.96,
-      "type": "low"
-    },
-    {
-      "time": "2026-12-26 21:52",
-      "height_ft": 4.763,
-      "type": "high"
-    },
-    {
-      "time": "2026-12-27 03:55",
-      "height_ft": -0.544,
-      "type": "low"
-    },
-    {
-      "time": "2026-12-27 10:08",
-      "height_ft": 5.446,
-      "type": "high"
-    },
-    {
-      "time": "2026-12-27 16:40",
-      "height_ft": -0.818,
-      "type": "low"
-    },
-    {
-      "time": "2026-12-27 22:51",
-      "height_ft": 4.734,
-      "type": "high"
-    }
+  "errors": [
+    "tides: HTTP Error 403: Forbidden"
   ],
+  "tides": null,
   "forecast": [
     {
       "time": "2026-12-20T00:00",
@@ -1510,10 +1356,10 @@
     }
   ],
   "buoy": {
-    "observed_utc": "2026-12-20T08:00:00+00:00",
-    "wave_height_ft": 3.94,
+    "observed_utc": "2026-12-20T08:30:00+00:00",
+    "wave_height_ft": 4.27,
     "dominant_period_s": 12.0,
-    "wave_direction_deg": 121.0,
+    "wave_direction_deg": 108.0,
     "wind_speed_kt": null,
     "wind_direction_deg": null
   }
