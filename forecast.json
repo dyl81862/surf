@@ -1,168 +1,14 @@
 {
-  "generated": "2027-01-02T08:56+00:00",
+  "generated": "2027-01-02T09:36+00:00",
   "location": "Mantoloking, NJ",
   "sources": {
     "tide_station": "8531680",
     "buoy": "44091"
   },
-  "errors": [],
-  "tides": [
-    {
-      "time": "2027-01-02 03:17",
-      "height_ft": 4.534,
-      "type": "high"
-    },
-    {
-      "time": "2027-01-02 09:53",
-      "height_ft": 0.421,
-      "type": "low"
-    },
-    {
-      "time": "2027-01-02 15:36",
-      "height_ft": 3.62,
-      "type": "high"
-    },
-    {
-      "time": "2027-01-02 21:57",
-      "height_ft": 0.285,
-      "type": "low"
-    },
-    {
-      "time": "2027-01-03 04:12",
-      "height_ft": 4.547,
-      "type": "high"
-    },
-    {
-      "time": "2027-01-03 10:45",
-      "height_ft": 0.312,
-      "type": "low"
-    },
-    {
-      "time": "2027-01-03 16:35",
-      "height_ft": 3.58,
-      "type": "high"
-    },
-    {
-      "time": "2027-01-03 22:44",
-      "height_ft": 0.294,
-      "type": "low"
-    },
-    {
-      "time": "2027-01-04 05:04",
-      "height_ft": 4.623,
-      "type": "high"
-    },
-    {
-      "time": "2027-01-04 11:32",
-      "height_ft": 0.187,
-      "type": "low"
-    },
-    {
-      "time": "2027-01-04 17:28",
-      "height_ft": 3.647,
-      "type": "high"
-    },
-    {
-      "time": "2027-01-04 23:29",
-      "height_ft": 0.266,
-      "type": "low"
-    },
-    {
-      "time": "2027-01-05 05:50",
-      "height_ft": 4.726,
-      "type": "high"
-    },
-    {
-      "time": "2027-01-05 12:17",
-      "height_ft": 0.064,
-      "type": "low"
-    },
-    {
-      "time": "2027-01-05 18:15",
-      "height_ft": 3.756,
-      "type": "high"
-    },
-    {
-      "time": "2027-01-06 00:13",
-      "height_ft": 0.219,
-      "type": "low"
-    },
-    {
-      "time": "2027-01-06 06:33",
-      "height_ft": 4.813,
-      "type": "high"
-    },
-    {
-      "time": "2027-01-06 13:01",
-      "height_ft": -0.052,
-      "type": "low"
-    },
-    {
-      "time": "2027-01-06 18:57",
-      "height_ft": 3.856,
-      "type": "high"
-    },
-    {
-      "time": "2027-01-07 00:57",
-      "height_ft": 0.172,
-      "type": "low"
-    },
-    {
-      "time": "2027-01-07 07:12",
-      "height_ft": 4.854,
-      "type": "high"
-    },
-    {
-      "time": "2027-01-07 13:43",
-      "height_ft": -0.151,
-      "type": "low"
-    },
-    {
-      "time": "2027-01-07 19:37",
-      "height_ft": 3.918,
-      "type": "high"
-    },
-    {
-      "time": "2027-01-08 01:40",
-      "height_ft": 0.142,
-      "type": "low"
-    },
-    {
-      "time": "2027-01-08 07:50",
-      "height_ft": 4.834,
-      "type": "high"
-    },
-    {
-      "time": "2027-01-08 14:22",
-      "height_ft": -0.221,
-      "type": "low"
-    },
-    {
-      "time": "2027-01-08 20:16",
-      "height_ft": 3.936,
-      "type": "high"
-    },
-    {
-      "time": "2027-01-09 02:21",
-      "height_ft": 0.143,
-      "type": "low"
-    },
-    {
-      "time": "2027-01-09 08:26",
-      "height_ft": 4.754,
-      "type": "high"
-    },
-    {
-      "time": "2027-01-09 14:59",
-      "height_ft": -0.249,
-      "type": "low"
-    },
-    {
-      "time": "2027-01-09 20:53",
-      "height_ft": 3.921,
-      "type": "high"
-    }
+  "errors": [
+    "tides: HTTP Error 504: Gateway Timeout"
   ],
+  "tides": null,
   "forecast": [
     {
       "time": "2027-01-02T00:00",
@@ -1510,10 +1356,10 @@
     }
   ],
   "buoy": {
-    "observed_utc": "2027-01-02T08:30:00+00:00",
+    "observed_utc": "2027-01-02T09:00:00+00:00",
     "wave_height_ft": 2.95,
-    "dominant_period_s": 12.0,
-    "wave_direction_deg": 105.0,
+    "dominant_period_s": 11.0,
+    "wave_direction_deg": 112.0,
     "wind_speed_kt": null,
     "wind_direction_deg": null
   }
